@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Remidi Ekonomi by Zalfa</title>
+<style>
+body {font-family:"Comic Sans MS";background:linear-gradient(#ffc0cb,#ffe4e1);}
+#startScreen{text-align:center;padding:100px;}
+.container{max-width:700px;margin:auto;background:white;padding:20px;border-radius:20px;display:none;}
+.question{margin:15px 0;background:#fff0f5;padding:10px;border-radius:10px;}
+button{background:#ff69b4;color:white;padding:10px;border-radius:10px;border:none;}
+.result{text-align:center;font-size:20px;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+<h1>🌸 Selamat mengerjakan remidi Nazwa 🐻</h1>
+<button onclick="mulai()">Mulai</button>
+</div>
+
+<div class="container" id="quizContainer">
+<form id="quiz">
+
+<!-- SOAL 1-20 -->
+<script>
+let soal = [
+["Tujuan kebijakan fiskal adalah …",
+["A. Mendorong cadangan kas","B. Keseimbangan bunga","C. Inflasi","D. Stabilitas harga","E. Stabilitas uang"]],
+["Fungsi APBN pembagian dana disebut …",
+["A. Distribusi","B. Stabilisasi","C. Alokasi","D. Pertumbuhan","E. Inflasi"]],
+["Pengeluaran pemerintah pusat adalah …",
+["A. 1,2,3","B. 1,3,5","C. 1,3,6","D. 1,4,5","E. 4,5,6"]],
+["Belanja pembangunan daerah adalah …",
+["A. DPRD","B. Operasional","C. Kepala daerah","D. Subsidi","E. Pinjaman"]],
+["Self assessment system adalah …",
+["A. Petugas","B. Pihak ketiga","C. WP sendiri","D. Perusahaan","E. Daerah"]],
+["APBD digunakan pada tingkat …",
+["A. Desa","B. Nasional","C. Daerah","D. Internasional","E. Swasta"]],
+["Kebijakan fiskal adalah …",
+["A. Uang beredar","B. Suku bunga","C. Penerimaan negara","D. Nilai tukar","E. Inflasi"]],
+["Kebijakan moneter mengatur …",
+["A. Pajak","B. Anggaran","C. Uang beredar","D. Belanja","E. APBD"]],
+["Contoh kebijakan fiskal …",
+["A. Bunga naik","B. Pajak naik","C. Cetak uang","D. Kredit","E. Kurs"]],
+["Perbedaan APBN APBD …",
+["A. Desa","B. Negara-daerah","C. Swasta","D. Tidak resmi","E. Sama"]],
+["APBN adalah …",
+["A. Pembangunan","B. Pendapatan Belanja Negara","C. Perencanaan","D. Pusat","E. Bank"]],
+["Sumber penerimaan negara …",
+["A. Pajak","B. Gaji","C. Subsidi","D. Bantuan","E. Belanja"]],
+["Kebijakan fiskal berkaitan …",
+["A. Uang","B. Bunga","C. Penerimaan pengeluaran","D. Kurs","E. Inflasi"]],
+["Contoh moneter …",
+["A. Subsidi","B. Anggaran","C. Bunga BI","D. Pajak","E. Belanja"]],
+["Tujuan APBN …",
+["A. Memperkaya","B. Mengatur keuangan","C. Penduduk","D. Impor","E. Hapus pajak"]],
+["APBD singkatan …",
+["A. Pendapatan Belanja Daerah","B. Pembangunan","C. Desa","D. Nasional","E. Swasta"]],
+["Pajak digunakan …",
+["A. Pribadi","B. Negara","C. Saham","D. Barang","E. Hiburan"]],
+["Bank Indonesia kebijakan …",
+["A. Fiskal","B. Moneter","C. Perdagangan","D. Produksi","E. Konsumsi"]],
+["Contoh moneter …",
+["A. Pajak","B. Bunga naik","C. Subsidi","D. Belanja","E. Bansos"]],
+["Kebijakan fiskal oleh …",
+["A. BI","B. Pemerintah","C. Swasta","D. Masyarakat","E. Bank"]]
+];
+
+let kunci = ["D","A","E","B","C","C","C","C","B","B","B","A","C","C","B","A","B","B","B","B"];
+
+window.onload = function(){
+let form=document.getElementById("quiz");
+for(let i=0;i<soal.length;i++){
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML="<p>"+(i+1)+". "+soal[i][0]+"</p>";
+for(let j=0;j<5;j++){
+div.innerHTML+=`<label><input type="radio" name="q${i}" value="${String.fromCharCode(65+j)}"> ${soal[i][1][j]}</label><br>`;
+}
+form.appendChild(div);
+}
+}
+
+function mulai(){
+document.getElementById("startScreen").style.display="none";
+document.getElementById("quizContainer").style.display="block";
+}
+
+function hitung(){
+let skor=0,benar=0,salah=0;
+
+for(let i=0;i<20;i++){
+let q=document.getElementsByName("q"+i);
+let isi=false;
+for(let j=0;j<q.length;j++){if(q[j].checked) isi=true;}
+if(!isi){alert("Isi semua soal dulu!");return;}
+}
+
+for(let i=0;i<20;i++){
+let q=document.getElementsByName("q"+i);
+for(let j=0;j<q.length;j++){
+if(q[j].checked){
+if(q[j].value===kunci[i]){skor+=5;benar++;}
+else{salah++;}
+}
+}
+}
+
+document.getElementById("hasil").innerHTML=
+"Skor: "+skor+"/100<br>Benar: "+benar+"<br>Salah: "+salah;
+}
+</script>
+
+<button type="button" onclick="hitung()">Submit</button>
+<div class="result" id="hasil"></div>
+
+</form>
+</div>
+
+</body>
+</html>
